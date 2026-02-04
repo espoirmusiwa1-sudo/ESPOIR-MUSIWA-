@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMJ.SERVICE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Times New Roman", Times, serif;}
+
+/* BODY */
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") no-repeat center fixed;
+    background-size:cover;
+    color:#fff;
+    position:relative;
+}
+body::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.45);
+    z-index:0;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    background:linear-gradient(90deg,#0b3c5d,#145a86);
+    border-bottom:3px solid gold;
+    position:relative;
+    z-index:1000;
+}
+.logo{display:flex;flex-direction:column;}
+.logo-top{display:flex;align-items:center;gap:12px;}
+.logo-circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:2px solid #fff;
+    background:url("espoir-logo.png") center/cover no-repeat;
+}
+.site-name{font-size:24px;font-weight:bold;}
+.sub-name{
+    font-size:14px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.sub-name img{
+    width:35px;
+    vertical-align:middle;
+    border-radius:5px;
+}
+
+/* MENU */
+.menu-icon{font-size:26px;cursor:pointer;}
+.menu{
+    position:absolute;top:70px;right:8%;
+    background:#0b3c5d;border-radius:6px;
+    width:220px;display:none;flex-direction:column;
+}
+.menu a{
+    padding:12px;text-decoration:none;color:#fff;text-align:center;font-weight:bold;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+.menu a:hover{background:#145a86;}
+
+/* MAIN */
+.welcome-section{
+    flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:40px 20px;position:relative;z-index:1;
+}
+.main-img{width:90%;max-width:700px;border-radius:10px;margin-bottom:30px;box-shadow:0 5px 15px rgba(0,0,0,0.4);}
+.welcome-message{
+    background:rgba(0,0,0,0.7);border:2px solid #145a86;border-radius:10px;
+    padding:35px;max-width:850px;line-height:1.7;font-size:18px;
+}
+.center-img{margin:30px 0;}
+.center-img img{width:220px;border-radius:10px;border:1px solid #145a86;}
+
+/* PARTNERS */
+.partner-section{margin-top:45px;padding-top:25px;border-top:2px solid #145a86;text-align:center;}
+.partner-message{text-align:justify;margin-bottom:20px;font-size:17px;}
+.partner-logo{max-width:420px;width:100%;border-radius:10px;border:1px solid #145a86;transition:0.3s;}
+.partner-logo:hover{transform:scale(1.06);}
+.partner-button{
+    display:inline-block;margin-top:12px;padding:12px 30px;background:#145a86;color:#fff;
+    border-radius:8px;text-decoration:none;font-weight:bold;
+}
+.partner-button:hover{background:#0b3c5d;}
+
+/* MEMBER BUTTON */
+.devenir-membre{
+    margin-top:35px;padding:16px 38px;font-size:20px;font-weight:bold;
+    background:#145a86;color:#fff;border-radius:10px;text-decoration:none;
+    animation:pulse 2s infinite;
+}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.06);}100%{transform:scale(1);}}
+
+/* PROMO */
+.membership-promo{
+    background:rgba(0,0,0,0.75);padding:45px 20px;text-align:center;border-top:2px solid #145a86;
+}
+.membership-promo h2{color:#00e5ff;margin-bottom:15px;}
+.membership-promo p{max-width:750px;margin:auto;font-size:18px;}
+
+/* FOOTER */
+footer{background:linear-gradient(90deg,#0b3c5d,#145a86);padding:15px;text-align:center;}
+footer a{margin:0 10px;font-size:28px;color:#fff;}
+footer a:hover{color:gold;transform:scale(1.2);}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">
+    <div class="logo-top">
+        <div class="logo-circle"></div>
+        <div class="site-name">BMJ.SERVICE</div>
+    </div>
+    <div class="sub-name">
+        YALI Network Partition
+        <img src="md-logo.png" alt="YALI Network">
+    </div>
+</div>
+
+<div class="menu-icon" onclick="toggleMenu()">☰</div>
+<div class="menu" id="menu">
+    <a href="inscription.html">Inscription</a>
+    <a href="connexion.html">Connexion</a>
+</div>
+</header>
+
+<div class="welcome-section">
+    <img src="image-principale.png" class="main-img" alt="Image principale">
+    <div class="welcome-message">
+        Bienvenue sur <strong>BMJ.SERVICE</strong> !<br><br>
+        Notre plateforme est conçue pour accompagner chaque jeune, étudiant, entrepreneur et professionnel dans son parcours de réussite.  
+        Grâce à nos partenariats stratégiques avec des institutions reconnues au niveau national et international, nous mettons à votre disposition des formations certifiées, des outils pratiques, un accompagnement personnalisé et une communauté dynamique.
+
+        <div class="center-img">
+            <img src="image-centre.png" alt="Image centre">
+        </div>
+
+        <!-- DGDA -->
+        <div class="partner-section">
+            <p class="partner-message">
+            💡 <strong>Partenariat avec la DGDA :</strong><br><br>
+            Grâce à notre collaboration étroite avec la Direction Générale des Douanes et Accises (DGDA), BMJ.SERVICE offre à ses membres un accès privilégié à des formations complètes sur les procédures douanières, les réglementations en vigueur, les formalités d’importation et d’exportation, ainsi que les mécanismes de conformité administrative.
+            </p>
+            <a href="https://douane.gouv.cd/" target="_blank"><img src="image-dgda.png" class="partner-logo" alt="DGDA"></a><br>
+            <a href="https://douane.gouv.cd/" target="_blank" class="partner-button">Découvrir</a>
+        </div>
+
+        <!-- YALI -->
+        <div class="partner-section">
+            <p class="partner-message">
+            🤝 <strong>Collaboration avec YALI Network :</strong><br><br>
+            En partenariat avec YALI Network, BMJ.SERVICE s’engage dans la formation des futurs leaders africains.  
+            Ce programme met l’accent sur le développement du leadership, l’esprit entrepreneurial, la gouvernance responsable et l’innovation sociale.
+            </p>
+            <a href="https://yali.state.gov" target="_blank"><img src="image-yali.png" class="partner-logo" alt="YALI Network"></a><br>
+            <a href="https://yali.state.gov" target="_blank" class="partner-button">Découvrir</a>
+        </div>
+
+        <!-- Droits de l'Homme -->
+        <div class="partner-section">
+            <p class="partner-message">
+            🕊️ <strong>Droits de l’Homme – ONU :</strong><br><br>
+            BMJ.SERVICE soutient activement la promotion et la protection des droits fondamentaux à travers les principes établis par l’Organisation des Nations Unies.  
+            Ce partenariat permet de sensibiliser les jeunes et les professionnels à l’importance de la dignité humaine, de l’égalité, de la justice sociale et du respect mutuel.
+            </p>
+            <a href="https://www.un.org/fr/universal-declaration-human-rights/" target="_blank"><img src="image-droit-homme.png" class="partner-logo" alt="Droits de l'Homme"></a><br>
+            <a href="https://www.un.org/fr/universal-declaration-human-rights/" target="_blank" class="partner-button">Découvrir</a>
+        </div>
+
+        <!-- DGI -->
+        <div class="partner-section">
+            <p class="partner-message">
+            💼 <strong>Partenariat avec la DGI :</strong><br><br>
+            Grâce à sa collaboration avec la Direction Générale des Impôts, BMJ.SERVICE accompagne ses membres dans la compréhension du système fiscal et des obligations légales liées aux activités économiques.
+            </p>
+            <a href="https://share.google/favGzoasUCfnoxGvi" target="_blank"><img src="image-dgi.png" class="partner-logo" alt="DGI"></a><br>
+            <a href="https://share.google/favGzoasUCfnoxGvi" target="_blank" class="partner-button">Découvrir</a>
+        </div>
+
+        <!-- Formation -->
+        <div class="partner-section">
+            <p class="partner-message">
+            🎓 <strong>Ministère de la Formation Professionnelle :</strong><br><br>
+            En partenariat avec le Ministère de la Formation Professionnelle, BMJ.SERVICE œuvre pour le renforcement des compétences techniques et professionnelles des jeunes et des adultes.
+            </p>
+            <a href="https://share.google/VcXWr8gdZZYmPnZUh" target="_blank"><img src="image-formation.png" class="partner-logo" alt="Formation"></a><br>
+            <a href="https://share.google/VcXWr8gdZZYmPnZUh" target="_blank" class="partner-button">Découvrir</a>
+        </div>
+
+    </div>
+    <a href="inscription.html" class="devenir-membre">Devenir Membre</a>
+</div>
+
+<div class="membership-promo">
+    <h2>Rejoignez BMJ.SERVICE dès maintenant</h2>
+    <p>Accédez à des formations certifiées, un accompagnement personnalisé, des partenariats prestigieux et une communauté engagée pour votre réussite.</p>
+    <a href="inscription.html" class="devenir-membre">S’inscrire</a>
+</div>
+
+<footer>
+    <a href="https://wa.me/243993585711"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://instagram.com/greatman9609"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com/@bmjreussir"><i class="fab fa-tiktok"></i></a>
+    <a href="https://youtube.com/@justinmussiwa"><i class="fab fa-youtube"></i></a>
+</footer>
+
+<script>
+function toggleMenu(){
+    let menu = document.getElementById("menu");
+    menu.style.display = (menu.style.display==="flex")?"none":"flex";
+}
+</script>
+
+</body>
+</html>
